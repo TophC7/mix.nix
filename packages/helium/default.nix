@@ -4,26 +4,26 @@
   pkgs,
   ...
 }:
+# Update with ./update.fish.
 let
-  version = "0.18.1.1";
-  sourceMap = {
-    x86_64-linux = pkgs.fetchurl {
-      url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64.AppImage";
-      hash = "sha256-0eG5k9+/7gbp+Q6KKc1Y6HpHUZewT8BIdQYifDOFacs=";
-    };
-    aarch64-linux = pkgs.fetchurl {
-      url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-arm64.AppImage";
-      hash = "sha256-35KVUqsbpEhqAns2b+PtmzqQKRwiJ3ebRAQUdu7eytc=";
-    };
-  };
+  pin = lib.importJSON ./version.json;
+  inherit (pin) version;
+  inherit (pkgs.stdenv.hostPlatform) system;
+  arch =
+    {
+      x86_64-linux = "x86_64";
+      aarch64-linux = "arm64";
+    }
+    .${system} or (throw "helium: unsupported system ${system}");
 in
 pkgs.appimageTools.wrapType2 rec {
   pname = "helium";
   inherit version;
 
-  src =
-    sourceMap.${pkgs.stdenv.hostPlatform.system}
-      or (throw "Unsupported system: ${pkgs.stdenv.hostPlatform.system}");
+  src = pkgs.fetchurl {
+    url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-${arch}.AppImage";
+    hash = pin.hashes.${system};
+  };
 
   extraInstallCommands =
     let
@@ -41,10 +41,7 @@ pkgs.appimageTools.wrapType2 rec {
     description = "Private, fast, and honest web browser based on Chromium";
     homepage = "https://github.com/imputnet/helium-chromium";
     changelog = "https://github.com/imputnet/helium-linux/releases/tag/${version}";
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-    ];
+    platforms = builtins.attrNames pin.hashes;
     license = lib.licenses.gpl3;
     mainProgram = "helium";
   };

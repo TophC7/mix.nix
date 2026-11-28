@@ -39,7 +39,7 @@ for pair in x86_64-linux:x86_64 aarch64-linux:aarch64
         echo "Error: Failed to fetch $url"
         exit 1
     end
-    set hashes (echo $hashes | jq --arg s $system --arg h (nix hash convert --hash-algo sha256 --to sri $sha256) '. + {($s): $h}')
+    set hashes (echo $hashes | jq -c --arg s $system --arg h (nix hash convert --hash-algo sha256 --to sri $sha256) '. + {($s): $h}')
 end
 
 jq -n --arg version $latestVersion --argjson hashes $hashes \

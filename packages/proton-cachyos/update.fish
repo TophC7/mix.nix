@@ -16,6 +16,8 @@ end
 
 # Fetch recent releases once. Upstream may publish v3-only releases, so each
 # variant must select the newest release that contains its own asset.
+# Only stable `cachyos-X.Y-YYYYMMDD-slr` releases count: upstream also publishes
+# `-nightly` prereleases and one-off tags like `cachyos-10.0-sunset-slr`.
 echo "Fetching recent releases..."
 set -l releasesJson (curl -fsSL 'https://api.github.com/repos/CachyOS/proton-cachyos/releases?per_page=30' | jq -c .)
 
@@ -40,8 +42,8 @@ for variant in $variants
         continue
     end
 
-    set -l assetSuffix "$architecture.tar.xz"
-    set -l latestTag (printf '%s' "$releasesJson" | jq -r --arg suffix "$assetSuffix" 'first(.[] | select(any(.assets[]?; (.name | endswith($suffix)))) | .tag_name) // empty')
+    set -l assetSuffix "-slr-$architecture.tar.xz"
+    set -l latestTag (printf '%s' "$releasesJson" | jq -r --arg suffix "$assetSuffix" 'first(.[] | select(.prerelease | not) | select(.tag_name | test("^cachyos-[0-9.]+-[0-9]+-slr$")) | select(any(.assets[]?; (.name | endswith($suffix)))) | .tag_name) // empty')
 
     if test -z "$latestTag" -o "$latestTag" = null
         echo "[$variant] Warning: No recent release asset found, skipping"
@@ -104,7 +106,7 @@ if test $updated -gt 0
     echo "Updated $updated variant(s)"
     echo ""
     echo "Commit with:"
-    echo "  git add packages/proton-cachyos/versions-*.json"
+    echo "  git add packages/proton-cachyos/versions*.json"
     echo "  git commit -m \"proton-cachyos: update versions\""
 else
     echo "All variants up to date"

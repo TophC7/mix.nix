@@ -261,7 +261,7 @@ let
             (
               { pkgs, ... }:
               {
-                # Apply mix.nix overlay (provides pkgs.matugen, pkgs.stable.*, pkgs.eden, etc.)
+                # Apply mix.nix overlay (provides pkgs.matugen, pkgs.stable.*, custom packages, etc.)
                 nixpkgs.overlays = [ (import ../../overlays { inherit inputs; }) ];
 
                 # Hostname

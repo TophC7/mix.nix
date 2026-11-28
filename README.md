@@ -881,24 +881,20 @@ environment.systemPackages = [ pkgs.stable.firefox pkgs.unstable.neovim ];
 
 Custom packages built by mix.nix.
 
-| Package                | Description                                           |
-| ---------------------- | ----------------------------------------------------- |
-| `eden`                 | Nintendo Switch video game console emulator           |
-| `eden-bin`             | Eden from the official prebuilt AppImage (no compile) |
-| `eightbitdo-updater`   | 8BitDo controller firmware updater                    |
-| `gamescope-git`        | Gamescope compositor (git version)                    |
-| `gamescope-git.wsi`    | Gamescope WSI layer only (git version)                |
-| `helium`               | Chromium-based private web browser                    |
-| `monocraft-nerd-fonts` | Minecraft-style monospace font with Nerd Font icons   |
-| `pi`                   | Pi coding agent CLI with complete workspace packaging |
-| `switch2-controllers`  | Wireless Nintendo Switch 2 controller bridge          |
-| `proton-cachyos`       | CachyOS Proton build (baseline x86-64)                |
-| `proton-cachyos.v3`    | CachyOS Proton build (x86-64-v3, AVX2)                |
-| `WiiUDownloader`       | GUI to download Wii U content from Nintendo servers   |
-
-Pi temporarily uses a local copy of its upstream Nix recipe to pack and source-override
-`pi-schema`, which the pinned upstream recipe omits. Once upstream includes both
-entries, remove `packages/pi/package.nix` and restore the input package forwarding.
+| Package               | Description                                              |
+| --------------------- | -------------------------------------------------------- |
+| `bb`                  | bb agentic IDE desktop app (official AppImage)           |
+| `eightbitdo-updater`  | 8BitDo controller firmware updater                       |
+| `gamescope-git`       | Gamescope compositor (git version)                       |
+| `gamescope-git.wsi`   | Gamescope WSI layer only (git version)                   |
+| `gdk-proton`          | GE-Proton with WineGDK, patched for GDK titles           |
+| `helium`              | Chromium-based private web browser                       |
+| `orbit-pi`            | Native desktop workbench for the pi coding agent         |
+| `pi-web`              | Web UI for the pi coding agent (tophc7 fork)             |
+| `switch2-controllers` | Wireless Nintendo Switch 2 controller bridge             |
+| `proton-cachyos`      | CachyOS Proton build (baseline x86-64)                   |
+| `proton-cachyos.v3`   | CachyOS Proton build (x86-64-v3, AVX2)                   |
+| `WiiUDownloader`      | GUI to download Wii U content from Nintendo servers      |
 
 ```bash
 # List available packages
@@ -1061,7 +1057,7 @@ For full container stack orchestration (networks, targets, dependencies), use th
         defaultPort = 8080;
       };
       monoFont = {                        # Optional: override monospace font
-        package = monocraft-nerd-fonts;
+        package = pkgs.monocraft;
         name = "Monocraft Nerd Font";
       };
     }

@@ -71,7 +71,7 @@ in
       envPrefix ? null,
 
       # Override the monospace font in the webview via fontconfig.
-      #   monoFont = { package = monocraft-nerd-fonts; name = "Monocraft Nerd Font"; }
+      #   monoFont = { package = pkgs.monocraft; name = "Monocraft Nerd Font"; }
       monoFont ? null,
 
       # Escape hatches
