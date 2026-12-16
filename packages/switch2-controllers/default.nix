@@ -22,7 +22,6 @@ let
     ];
 
     doCheck = false;
-    strictDeps = true;
   };
 
   dbus-fast = buildPythonPackage {
